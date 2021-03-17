@@ -8,4 +8,4 @@
 
 2. [Source Code](https://github.com/UST-QuAntiL/qhana)
 
-3. [Insights and Results](./InsightsResults.md)
+3. [Insights and Results](https://github.com/UST-QuAntiL/qhana/wiki/InsightsResults)
