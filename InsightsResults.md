@@ -1,7 +1,6 @@
-# Insights and Results
 Within this page, we try to document all the insights and results we gain from experimenting with different ML techniques. The page is split up into the four stages of the ML pipeline: Data Preparation, Feature Engineering, Clustering and Classification.
 
-## Overview
+# Overview
 * [Template](<#Template>)
 * [Data Preparation](<#Data Preparation>)
 * [Feature Engineering](<#Feature Engineering>)
