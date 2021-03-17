@@ -1,5 +1,3 @@
-# Welcome to the QHAna Wiki!
-
 <img src="https://raw.githubusercontent.com/UST-QuAntiL/qhana/33d6a3fca85fb383d0e701f451186444c89b297e/QHAna_logo.png" alt="drawing" width="300"/>
 
 ## Overview
