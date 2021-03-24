@@ -11,6 +11,7 @@ Within this page, we try to document all the insights and results we gain from e
     * [Rot. Quantum KMeans do not need many circuit shots](<#Rot. Quantum KMeans do not need many circuit shots>)
     * [Rot. Quantum KMeans perform better on QASM- than on Statevector-Simulator](<#Rot. Quantum KMeans perform better on QASM- than on Statevector-Simulator>)
     * [Rot. Quantum KMeans centroids do not need to be standardized/normalized](<#Rot. Quantum KMeans centroids do not need to be standardized/normalized>)
+    * [Classical KMeans performs better than rot. QKmeans with the same hyper-parameters](<#Classical KMeans performs better than rot. QKmeans with the same hyper-parameters>)
 * [Classification](<#Classification>)
 
 # Template
