@@ -11,7 +11,8 @@ Within this page, we try to document all the insights and results we gain from e
     * [Rot. Quantum KMeans do not need many circuit shots](<#Rot. Quantum KMeans do not need many circuit shots>)
     * [Rot. Quantum KMeans perform better on QASM- than on Statevector-Simulator](<#Rot. Quantum KMeans perform better on QASM- than on Statevector-Simulator>)
     * [Rot. Quantum KMeans centroids do not need to be standardized/normalized](<#Rot. Quantum KMeans centroids do not need to be standardized/normalized>)
-    * [Classical KMeans performs better than rot. QKmeans with the same hyper-parameters](<#Classical KMeans performs better than rot. QKmeans with the same hyper-parameters>)
+    * [Classical KMeans performs better than rot. QKMeans with the same hyper-parameters](<#Classical KMeans performs better than rot. QKMeans with the same hyper-parameters>)
+    * [Rot. Quantum KMeans performs worse when choosing data points as initial centroids](<#Rot. Quantum KMeans performs worse when choosing data points as initial centroids>)
 * [Classification](<#Classification>)
 
 # Template
@@ -124,7 +125,7 @@ However, disabling the standardization should show some influence in the outcome
 One possible explanation lies in the fact that the datasets are chosen to show two different clusters.
 Within this setting, the standardization task could shift the location of the centroids even more into the real centers of the two clusters, to fullfil unit variance and zero mean.
 
-## Classical KMeans performs better than rot. QKmeans with the same hyper-parameters
+## Classical KMeans performs better than rot. QKMeans with the same hyper-parameters
 ### Description
 We observe that the classical KMeans implementation in sklearn always performs better or about the same compared to the rot. quantum KMeans implementations.
 Because the two different approaches have different hyper-parameters, we adjust the ones for the classical approach and check if the performance still remains better.
@@ -159,5 +160,33 @@ Because the clustering itself is done on a circle, the top and bottom areas in t
 The two wrong data points in the right figure show a relatively big distance to the red cluster.
 However, on the circle it is likely that they lay close to each other.
 This shows that the data preprocessing could indeed be responsible for the bad performance of the rotational quantum KMeans algorithms.
+
+## Classical KMeans performs good on standardized and normalized data
+### Description
+One possible reason why the rot. Quantum KMeans algorithms perform worse then the classical version could be the data preprocessing.
+Hence, in this experiment we perform the same preprocessing step for the classical approach, i.e. we project the data onto 2D unit sphere before apply classical KMeans.
+This means, we standardize and normalize the data.
+
+### Observation 
+Nothing changed.
+The performance of the classical KMeans algorithm remains good.
+Using the 40 subset and 20 runs, each output identified perfectly the two expected clusters.
+
+### Explanation
+No explanation so far.
+
+## Rot. Quantum KMeans performs worse when choosing data points as initial centroids
+### Description
+The classical KMeans algorithm uses random data points as initial centroids, while the rot. Quantum KMeans algorithms are using random points on the 2D unit sphere.
+Within this experiment, we change the preprocessing step for the rot. QKMeans algorithms to use the same approach like the classical KMeans algorithm.
+
+### Observation 
+<img src="./image/NegRotQKMeansNoClusters.png" alt="drawing" width="300"/>
+
+The performance becomes worse compared to before.
+One ends up often, but not always, in only one single cluster, see the figure above.
+
+### Explanation
+No explanation so far.
 
 # Classification
