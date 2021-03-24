@@ -124,4 +124,40 @@ However, disabling the standardization should show some influence in the outcome
 One possible explanation lies in the fact that the datasets are chosen to show two different clusters.
 Within this setting, the standardization task could shift the location of the centroids even more into the real centers of the two clusters, to fullfil unit variance and zero mean.
 
+## Classical KMeans performs better than rot. QKmeans with the same hyper-parameters
+### Description
+We observe that the classical KMeans implementation in sklearn always performs better or about the same compared to the rot. quantum KMeans implementations.
+Because the two different approaches have different hyper-parameters, we adjust the ones for the classical approach and check if the performance still remains better.
+In concrete terms we set
+
+- "init" to "random" in the code, i.e. we do not use the KMeans++ approach but choose random centroids out of the data
+- "n_init" to 1, i.e. no multi-start
+- "algorithm" to "full", i.e. we perform a classical KMeans and no optimized version for well defined clusters
+
+and compare the results with the rot. Quantum KMeans Algorithms (on perfectly simulated qubits). 
+See [hyper-parameters KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) for reference.
+
+### Observation 
+<img src="./image/ClassicalKMeans.png" alt="drawing" width="300"/>
+<img src="./image/NegRotQKMeans.png" alt="drawing" width="300"/>
+
+The left figure shows the output of the classical KMeans approach for all different configurations (and a mix of them).
+The output looks always the same, i.e. the two clusters for the 40 custom subset is identified perfectly.
+The output for the quantum KMeans often shows an error of 2-3 data points that are not in the right cluster.
+
+### Explanation
+After adjusting the hyper-parameters both approaches should work the same.
+However, this statement is restricted to the same data as input.
+With the chosen set of hyper-parameters, the only difference in the settings between the classical and quantum version is the data-preparation and the convergence criteria.
+While the classical approach operates on the euclidean space that we get from the MDS, the quantum versions project all data points onto the 2D unit sphere and perform a standardization.
+Additionally, the quantum versions generate random data points as initial centroids, while the classical version chooses existing data points.
+Moreover, the quantum versions use a percentage of how many data points change from one iteration to the next, while the classical version uses a distanced based measurement of the centroid evolution.
+
+The right figure above shows a representative output of the quantum KMeans.
+It is worth mentioning that the wrong colored data points always lay on either the bottom or the top. 
+Because the clustering itself is done on a circle, the top and bottom areas in the 2D figures are curved in the space where the clustering is done.
+The two wrong data points in the right figure show a relatively big distance to the red cluster.
+However, on the circle it is likely that they lay close to each other.
+This shows that the data preprocessing could indeed be responsible for the bad performance of the rotational quantum KMeans algorithms.
+
 # Classification
